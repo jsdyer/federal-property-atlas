@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-11-24",
-  "count": 4336,
-  "mapped": 4044,
+  "retrieved": "2026-12-01",
+  "count": 4340,
+  "mapped": 4046,
   "sources": [
     {
       "name": "Directory of Federal Real Property",
@@ -14,7 +14,7 @@
       "download": "https://open.canada.ca/data/dataset/49d5ba7d-d860-40d9-9183-892979e4acbe/resource/682d1e12-26dd-4d30-bb40-f04658502bcd/download/dataset-of-federal-heritage-designations-as-of-march-31-2026.csv"
     }
   ],
-  "properties": 4148,
+  "properties": 4151,
   "groups": [
     "BC",
     "NS"
