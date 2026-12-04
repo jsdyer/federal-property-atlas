@@ -63,6 +63,9 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        urls=['https://coolcode.ca/federal-property-atlas/'+suffix for suffix in ('','compare/')]
+        (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
+            ''.join('<url><loc>'+url+'</loc></url>' for url in urls)+'</urlset>')
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

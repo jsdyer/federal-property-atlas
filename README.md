@@ -2,11 +2,20 @@
 
 [Open Federal Property Atlas](https://coolcode.ca/federal-property-atlas/)
 
-Locate federal parcels by community, custodian and legal interest. Inspect building area and follow a property into the federal heritage and contaminated-sites records.
+Explore federal parcels, buildings and custodians in BC and Nova Scotia. Compare property numbers with housing and sale files, heritage designations and contaminated sites.
 
 <!-- coolcode:guide -->
-Search Fisgard in British Columbia and open property 17454. The March 2026 heritage directory links this property to a national historic site, a classified federal heritage building and a heritage lighthouse.
+Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454.
 <!-- /coolcode:guide -->
+
+## Compare the two federal files
+
+[One property, two records](https://coolcode.ca/federal-property-atlas/compare/) reads the deployed editions of both tools when you open it. Try [Port Moody](https://coolcode.ca/federal-property-atlas/compare/?region=BC&property=62889) or [Greenwood](https://coolcode.ca/federal-property-atlas/compare/?region=NS&property=02717). Search either name, filter by province or switch to numbers present in just one tool. Links preserve the search in the address. Reopening or sharing one sends those terms to CoolCode.
+
+The comparison groups by province and the full federal property number, preserving leading zeros and all parcels. A housing proposal can cover only part of a larger property. The two publishers can give different names, points and dates. A shared number alone establishes neither vacancy nor sale. Missing numbers, provincial disposals and places outside the two Atlas provinces are excluded. No address or proximity guesses are used.
+
+Both tools retain their own weekly refresh. For local comparison testing serve their built directories under sibling paths named `federal-property-atlas` and `surplus-crown` on the same origin.
+
 
 ## Using the records
 

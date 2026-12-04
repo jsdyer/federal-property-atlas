@@ -1,0 +1,14 @@
+main,.mast,nav{max-width:75rem}
+#filters:not([hidden]),.sides{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#filters:not([hidden]){grid-template-columns:1fr 1.6fr 1fr auto;align-items:end}
+#filters a{padding:.45rem 0}
+.panel,#more{margin:0 0 1.1rem}
+.panel h2{font-size:1.65rem}
+.panel h3{margin:.3rem 0}
+.sides section{border-top:3px solid var(--brand);padding:.3rem .8rem;background:#eff3e8;overflow-wrap:anywhere}
+.sides section+section{border-color:var(--accent);background:#f7eee2}
+.sides dl{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.sides dt{overflow-wrap:anywhere}
+@media(max-width:740px){#filters:not([hidden]),.sides{grid-template-columns:1fr}nav{gap:1rem}}
+
+#totals{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1rem 0}#totals p{margin:0;font-weight:600}

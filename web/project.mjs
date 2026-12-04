@@ -3,6 +3,7 @@ export const config={slug:'federal-property-atlas',groups:{BC:'British Columbia'
 export function qualifies(r,k){return !k||({heritage:r.heritage.length>0,floor:r.floor>0,sites:r.contaminated.length>0,unknown:!r.geo})[k]}
 export const extraTerms=r=>[...(r.heritage||[]).map(x=>x[1]),...r.structures.map(x=>x[0])];
 export function details(r,d){
+ href(d,'Check property '+r.property+' for housing or sale records in Surplus Crown →','./compare/?'+new URLSearchParams({region:r.group,property:r.property}));
  facts(d,[['Property / parcel',r.property+' / '+r.parcel],['Custodian',r.owner],['Recorded address',r.address],['Land area (ha)',r.land],['Floor area (m²)',r.floor],['Reported buildings',r.buildings],['Position accuracy (m)',r.accuracy],['Source record modified',r.updated]]);
  tabular(d,'Structures on this parcel',['Name','Construction year','Recorded condition'],r.structures);
  if(r.heritage.length){tabular(d,'Reviewed Parks Canada designations',['Register ID','Designation','Type','Date'],r.heritage);href(d,'Open the heritage register','https://parks.canada.ca/culture/adpf-dfhd')}

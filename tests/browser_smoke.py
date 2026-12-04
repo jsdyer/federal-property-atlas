@@ -54,6 +54,25 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"))
+                assert 'property=17454' in page.locator('#detail a').first.get_attribute('href')
+                page.route('**/surplus-crown/data/status.json', lambda route: route.fulfill(json={'count':1,'retrieved':'2026-12-02'}))
+                page.route('**/surplus-crown/data/CA.json', lambda route: route.fulfill(json=[{
+                    'property':'02717','province':'Nova Scotia','id':'bank-02717','title':'Clements Park',
+                    'kind':'Housing land bank','status':'Example stage'}]))
+                page.locator('.related a').first.click()
+                page.wait_for_selector('#results article')
+                assert 'Clements Park' in page.locator('#results').inner_text()
+                assert 'CFB Greenwood' in page.locator('#results').inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.fill('#q','no-match-here')
+                assert 'No matching' in page.locator('#count').inner_text()
+                page.fill('#q','Greenwood')
+                page.locator('#results article > p a').click()
+                page.wait_for_selector('#results article')
+                assert 'property=02717' in page.url
+                page.locator('.sides a').first.click()
+                page.wait_for_selector('#detail dl')
+                assert '02717 /' in page.locator('#detail').inner_text()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")

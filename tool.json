@@ -1,7 +1,7 @@
 {
   "id": "federal-property-atlas",
   "title": "Federal Property Atlas",
-  "description": "Locate federal parcels by community, custodian and legal interest. Inspect building area and follow a property into the federal heritage and contaminated-sites records.",
+  "description": "Explore federal parcels, buildings and custodians in BC and Nova Scotia. Compare property numbers with housing and sale files, heritage designations and contaminated sites.",
   "category": "places",
   "tags": [
     "property",
@@ -9,7 +9,9 @@
     "real estate",
     "heritage",
     "BC",
-    "Nova Scotia"
+    "Nova Scotia",
+    "federal property number",
+    "housing sites"
   ],
   "icon": "map",
   "url": "/federal-property-atlas/",

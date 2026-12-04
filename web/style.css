@@ -3,3 +3,5 @@
 .workspace>*,.panel,.scroller{min-width:0}.panel{overflow-wrap:anywhere}
 
 .sortlabel{display:flex;align-items:center;gap:.4rem}.sortlabel select{max-width:14rem}
+
+.related{margin:0 0 1rem;border-left:4px solid var(--brand)}.related strong{display:block;margin-bottom:.25rem}#detail{scroll-margin-top:1rem}
