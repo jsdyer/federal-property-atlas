@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+from page_metadata import publish_metadata
 import json
 from pathlib import Path
 import re
@@ -66,6 +67,7 @@ def build(root=ROOT):
         urls=['https://coolcode.ca/federal-property-atlas/'+suffix for suffix in ('','compare/')]
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
             ''.join('<url><loc>'+url+'</loc></url>' for url in urls)+'</urlset>')
+        publish_metadata(stage, tool["id"], tool["title"])
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)
