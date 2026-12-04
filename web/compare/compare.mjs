@@ -1,10 +1,11 @@
-import {compare,select,provinces} from './match.mjs';
+import {compare,select,provinces} from './match.mjs?v=regions';
 import {facts,href,node} from '../view.mjs';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-let property=params.get('property'),groups=[],limit=12;
-function side(g,atlas){
- const box=node('section',''),rows=atlas?g.parcels:g.listings;
+const num=n=>n.toLocaleString('en-CA');
+let property=params.get('property'),record=params.get('record'),groups=[],limit=12,coverage=[];
+function side(g,atlas,rows){
+ const box=node('section','');
  const tag=node('p',atlas?'Federal Property Atlas':'Surplus Crown');
  tag.className='eyebrow';
  box.append(tag);
@@ -18,7 +19,8 @@ function side(g,atlas){
    ['Collection',r.kind],['Published status',r.status],['Custodian or publisher',r.owner],
    [r.priceLabel||'Price',r.price],['Status or price first observed',r.history?.at(-1)?.[0]]
   ]);
-  const query=new URLSearchParams({region:atlas?g.region:'CA',id:r.id,q:g.property});
+  const query=new URLSearchParams({region:atlas?g.region:'CA',id:r.id});
+  if(g.property)query.set('q',g.property);
   href(box,atlas?'Open parcel '+r.id+' in the Atlas →':'Open '+r.title+' in Surplus Crown →',
        (atlas?'../':'/surplus-crown/')+'?'+query+'#detail');
  }
@@ -26,21 +28,43 @@ function side(g,atlas){
 }
 function card(g){
  const article=node('article','');article.className='panel';
- article.append(node('h2',provinces[g.region]+' · Property '+g.property));
- const pair=node('div','');pair.className='sides';pair.append(side(g,true),side(g,false));
+ article.append(node('h2',provinces[g.region]+' · '+(g.property?'Property '+g.property:'Number unavailable')));
+ const pair=node('div','');pair.className='sides';
+ if(g.covered&&g.property){
+  pair.append(side(g,true,g.parcels),side(g,false,g.listings));
+ }else{
+  const reasons=[];
+  if(!g.covered)reasons.push('The Atlas has no parcel file for '+provinces[g.region]+'.');
+  if(!g.property)reasons.push('This listing has no published property number, so it stands alone.');
+  if(g.listings.length>1)reasons.push('These listings share a federal number and may describe different parts of the site.');
+  article.append(node('p',reasons.join(' ')));
+  for(const row of g.listings)pair.append(side(g,false,[row]));
+  if(g.listings.length===1)pair.classList.add('single');
+ }
  article.append(pair);
- href(article,'Link to this comparison','?'+new URLSearchParams({region:g.region,property:g.property}));
+ const query={region:g.region,...(g.property?{property:g.property}:{record:g.record})};
+ href(article,'Link to this comparison','?'+new URLSearchParams(query));
  return article;
 }
+function defaultScope(region){
+ return region&&!coverage.includes(region)?'federal':'both';
+}
 function render(reset){
- if(reset){property=null;limit=12}
- const filters={region:$('region').value,scope:$('scope').value,q:$('q').value,property};
+ if(reset){property=null;record=null;limit=12}
+ const filters={region:$('region').value,scope:$('scope').value,q:$('q').value,property,record};
  const rows=select(groups,filters);
- const qs=new URLSearchParams(Object.entries(filters).filter(([k,v])=>v&&v!=='both'));
+ const qs=new URLSearchParams(Object.entries(filters).filter(([,v])=>v));
  history.replaceState(null,'',qs.size?'?'+qs:'./');
- $('count').textContent=rows.length?(property?'Exact property lookup · '+({both:'In both tools',directory:'Atlas only',listing:'Surplus Crown only'}[rows[0].scope]):
-  rows.length.toLocaleString('en-CA')+' matching '+(rows.length===1?'property':'properties')+' · showing '+Math.min(limit,rows.length)):
-  'No matching property in these editions. Try another number or browse all shared properties.';
+ const region=filters.region;
+ $('coverage').textContent=region&&!coverage.includes(region)
+  ? 'Only federal listings are available here. Parcel details are outside this Atlas edition.'
+  : 'Match parcels by province and federal number in BC and Nova Scotia. Choose All federal listings to include other places and sites without numbers.';
+ if(region)href($('coverage'),'Explore '+provinces[region]+' on the Surplus Crown map →',
+                '/surplus-crown/?'+new URLSearchParams({province:provinces[region]}));
+ $('count').textContent=rows.length
+  ? num(rows.length)+' matching '+(rows.length===1?'group':'groups')+' · showing '+num(Math.min(limit,rows.length))+
+    ' · '+num(rows.reduce((n,g)=>n+g.listings.length,0))+' federal listing records'
+  : 'No matching records in this selection. Try All federal listings or clear the search.';
  $('results').replaceChildren(...rows.slice(0,limit).map(card));
  $('more').hidden=rows.length<=limit;
 }
@@ -50,25 +74,40 @@ async function read(path){
  return response.json();
 }
 async function start(){
- const [atlas,surplus,bc,ns,records]=await Promise.all(['../data/status.json','/surplus-crown/data/status.json','../data/BC.json','../data/NS.json','/surplus-crown/data/CA.json'].map(read));
- if(atlas.count!==bc.length+ns.length||surplus.count!==records.length)throw Error('Incomplete edition');
- groups=compare([...bc,...ns],records);
+ const [atlas,surplus,records]=await Promise.all(['../data/status.json','/surplus-crown/data/status.json','/surplus-crown/data/CA.json'].map(read));
+ coverage=atlas.groups;
+ if(!coverage.length||coverage.some(k=>!Object.hasOwn(provinces,k)))throw Error('Unsupported Atlas edition');
+ const parcels=(await Promise.all(coverage.map(k=>read('../data/'+k+'.json')))).flat();
+ if(atlas.count!==parcels.length||surplus.count!==records.length)throw Error('Incomplete edition');
+ groups=compare(parcels,records,coverage);
  const shared=groups.filter(g=>g.scope==='both');
- const bank=shared.filter(g=>g.listings.some(r=>r.id.startsWith('bank-'))).length;
- const sale=shared.filter(g=>g.listings.some(r=>r.id.startsWith('sale-'))).length;
- $('edition').textContent='Atlas retrieved '+atlas.retrieved+' · Surplus Crown retrieved '+surplus.retrieved+'. Across both provinces, '+shared.length+' shared property numbers appear in the files ('+bank+' in housing records, '+sale+' in sale records).';
- for(const [region,name] of Object.entries(provinces)){
+ const total=groups.reduce((n,g)=>n+g.listings.length,0);
+ const places=Object.keys(provinces).filter(region=>groups.some(g=>g.region===region));
+ $('edition').textContent=num(total)+' federal listing records across '+places.length+' provinces and territories, including retained history. '+shared.length+' property numbers match Atlas parcels. Atlas retrieved '+atlas.retrieved+' · Surplus Crown retrieved '+surplus.retrieved+'.';
+ for(const region of places){
   const local=groups.filter(g=>g.region===region);
-  const total=local.filter(g=>g.parcels.length).length;
+  const count=local.reduce((n,g)=>n+g.listings.length,0);
   const matches=local.filter(g=>g.scope==='both').length;
-  href($('totals'),name+' · '+matches+' of '+total.toLocaleString('en-CA')+' Atlas properties also appear in Surplus Crown →','?region='+region);
+  const label=provinces[region]+' · '+num(count)+(count===1?' listing':' listings');
+  const note=coverage.includes(region)?num(matches)+' matched property numbers':'Listings only';
+  $('region').add(new Option(provinces[region],region));
+  const a=node('a','');a.href='?region='+region+'&scope=federal';
+  a.append(node('strong',label),node('small',note));
+  $('totals').append(a);
  }
- $('region').value=Object.hasOwn(provinces,params.get('region'))?params.get('region'):'';
- const exact=groups.find(g=>g.property===property&&(!$('region').value||g.region===$('region').value));
- $('scope').value=exact?.scope||(['directory','listing'].includes(params.get('scope'))?params.get('scope'):'both');
+ $('region').value=places.includes(params.get('region'))?params.get('region'):'';
+ const exact=(property||record)&&select(groups,{region:$('region').value,property,record})[0];
+ const requested=params.get('scope');
+ $('scope').value=exact?.scope||([...$('scope').options].some(o=>o.value===requested)?requested:defaultScope($('region').value));
  $('q').value=property||params.get('q')||'';
  $('filters').onsubmit=e=>e.preventDefault();
- $('filters').oninput=()=>render(true);
+ $('filters').oninput=e=>{
+  if(e.target.id==='region'){
+   $('scope').value=$('region').value?'federal':'both';
+   if(property||record)$('q').value='';
+  }
+  render(true);
+ };
  $('more').onclick=()=>{limit+=12;render(false)};
  $('filters').hidden=false;
  render(false);

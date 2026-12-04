@@ -11,4 +11,14 @@ main,.mast,nav{max-width:75rem}
 .sides dt{overflow-wrap:anywhere}
 @media(max-width:740px){#filters:not([hidden]),.sides{grid-template-columns:1fr}nav{gap:1rem}}
 
-#totals{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1rem 0}#totals p{margin:0;font-weight:600}
+#totals{margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
+#totals a{padding:.6rem .8rem;border:1px solid var(--line);background:#fffdf5;border-radius:.35rem;text-decoration:none}
+#totals strong{display:block;text-decoration:underline}
+#totals small{color:var(--muted)}
+#totals a:hover{background:var(--tint)}
+#coverage{margin:.8rem 0;color:var(--muted)}
+#coverage p{display:inline;margin-left:.3rem}
+.sides.single{grid-template-columns:minmax(0,1fr)}
+.sides.single dl{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}
+#filters select,#filters input{width:100%}
+@media(max-width:480px){.sides.single dl{grid-template-columns:1fr}}

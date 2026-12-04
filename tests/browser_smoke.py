@@ -1,4 +1,5 @@
 """Exercise the built starter at a project subpath in Chromium."""
+import json
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -55,15 +56,23 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"))
                 assert 'property=17454' in page.locator('#detail a').first.get_attribute('href')
-                page.route('**/surplus-crown/data/status.json', lambda route: route.fulfill(json={'count':1,'retrieved':'2026-12-02'}))
+                page.route('**/surplus-crown/data/status.json', lambda route: route.fulfill(json={'count':2,'retrieved':'2026-12-02'}))
                 page.route('**/surplus-crown/data/CA.json', lambda route: route.fulfill(json=[{
                     'property':'02717','province':'Nova Scotia','id':'bank-02717','title':'Clements Park',
-                    'kind':'Housing land bank','status':'Example stage'}]))
+                    'kind':'Housing land bank','status':'Example stage'},
+                    {'property':'12455','province':'Manitoba','id':'sale-12455','title':'Brandon'}]))
                 page.locator('.related a').first.click()
                 page.wait_for_selector('#results article')
                 assert 'Clements Park' in page.locator('#results').inner_text()
                 assert 'CFB Greenwood' in page.locator('#results').inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.select_option('#region','MB')
+                assert 'Brandon' in page.locator('#results').inner_text()
+                assert 'no parcel file' in page.locator('#results').inner_text()
+                page.reload()
+                page.wait_for_selector('#results article')
+                assert page.input_value('#scope') == 'federal'
+                page.select_option('#region','')
                 page.fill('#q','no-match-here')
                 assert 'No matching' in page.locator('#count').inner_text()
                 page.fill('#q','Greenwood')
@@ -73,6 +82,22 @@ def main():
                 page.locator('.sides a').first.click()
                 page.wait_for_selector('#detail dl')
                 assert '02717 /' in page.locator('#detail').inner_text()
+                # A long marker name must wrap as words even on narrow screens.
+                rows = json.loads((ROOT / "dist/data/NS.json").read_text())
+                row = next(r for r in rows if r.get("geo"))
+                row["title"] = "Kejimkujik Seaside South West Port Mouton PID 70065214"
+                page.route("**/data/NS.json", lambda route: route.fulfill(json=[row]))
+                for width in (320, 1280):
+                    page.set_viewport_size({"width": width, "height": 850})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?region=NS&q=")
+                    page.wait_for_selector("#recordlist button")
+                    area = page.locator("#map")
+                    area.hover()
+                    label = page.locator(".leaflet-tooltip")
+                    label.wait_for()
+                    box, bounds = label.bounding_box(), area.bounding_box()
+                    assert box["width"] > 130 and box["height"] < 120, box
+                    assert bounds["x"] <= box["x"] <= bounds["x"] + bounds["width"] - box["width"]
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")

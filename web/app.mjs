@@ -1,5 +1,5 @@
 import {folded,selectRows,quote} from './model.mjs';
-import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs';
+import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs?v=regions';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
 export {el};
@@ -31,12 +31,26 @@ function gridMarkers(){
  }
  for(const group of bins.values()){
   const first=group[0],cluster=group.length>1, marker=L.circleMarker(first.geo,{radius:cluster?Math.min(18,8+Math.log2(group.length)*1.7):6,weight:2,color:'#fffdf4',fillColor:cluster?'#28554e':'#ac4c23',fillOpacity:.94}).addTo(marks);
-  marker.bindTooltip(el('span',cluster?group.length+' records':first.title));
+  const point=map.latLngToContainerPoint(first.geo);
+  marker.bindTooltip(el('span',cluster?group.length+' records':first.title),{
+   direction:point.y<=map.getSize().y/2?'bottom':'top',opacity:1
+  });
+  marker.on('tooltipopen',({tooltip})=>{
+   // Leaflet positions the label relative to a zero-width pane. Give it room
+   // to wrap at words, then keep it inside the map near either edge.
+   const label=tooltip.getElement(), bounds=map.getContainer().getBoundingClientRect();
+   label.style.maxWidth=Math.min(280,bounds.width-16)+'px';
+   label.style.removeProperty('--shift');
+   tooltip.update();
+   const box=label.getBoundingClientRect();
+   const shift=Math.max(bounds.left+8-box.left,Math.min(0,bounds.right-8-box.right));
+   label.style.setProperty('--shift',shift+'px');
+  });
   marker.on('click',()=>{
    if(cluster&&zoom<17){map.fitBounds(group.map(x=>x.geo),{padding:[40,40],maxZoom:zoom+3});return}
    if(cluster){
     const div=el('div');div.append(el('strong',group.length+' records here'));const box=el('div',undefined,'map-group');div.append(box);
-    for(const row of group){const b=el('button',row.title);b.onclick=()=>{map.closePopup();pick(row,false)};box.append(b)}marker.bindPopup(div).openPopup();
+    for(const row of group){const b=el('button',row.title);b.onclick=()=>{map.closePopup();pick(row,false)};box.append(b)}marker.bindPopup(div,{maxWidth:Math.min(280,map.getSize().x-64)}).openPopup();
    } else pick(first,false);
   });
  }

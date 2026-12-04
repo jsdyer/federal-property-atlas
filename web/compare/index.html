@@ -1,29 +1,30 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Federal parcels, housing sites and sale listings in BC and Nova Scotia · CoolCode</title>
-<meta name="description" content="Compare Federal Property Atlas parcels with Surplus Crown housing and sale records by federal property number. See both names, custodians, areas and project stages.">
+<title>Canadian federal land listings and parcel comparisons · CoolCode</title>
+<meta name="description" content="Browse Canadian federal housing and sale listings by province or territory. Match BC and Nova Scotia listings to land parcels by federal property number.">
 <link rel="canonical" href="https://coolcode.ca/federal-property-atlas/compare/">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./compare.css">
-<script type="module" src="./compare.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./compare.css?v=regions">
+<script type="module" src="./compare.mjs?v=regions"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="federal-property-atlas">
 <header><nav><a href="../">← Federal Property Atlas</a><a href="/surplus-crown/">Surplus Crown →</a></nav>
-<div class="mast"><p>British Columbia and Nova Scotia</p><h1>One property, two records</h1>
-<p>Which federal properties also appear in housing or sale files? The Atlas describes land, buildings and federal interests. Surplus Crown follows listings, potential housing sites and provincial disposals. Compare the names and dates each source gives the same federal property number.</p></div></header>
+<div class="mast"><p>Federal Property Atlas and Surplus Crown</p><h1>Follow a federal property</h1>
+<p>Find housing proposals and sale listings across Canada. In British Columbia and Nova Scotia you can also compare the land, buildings and custodian in the federal parcel directory.</p></div></header>
 <main>
-<p>Try <a href="?region=BC&property=62889">Port Moody Postal Station</a> or see why <a href="?region=NS&property=02717">Clements Park and CFB Greenwood</a> share a number. The Atlas describes the base. The housing entry names a site within it.</p>
+<p>Try <a href="?region=MB&amp;property=12455">a Brandon site in both federal lists</a>, <a href="?region=ON&amp;property=16686">several Ottawa sites under one number</a> or <a href="?region=NS&amp;property=02717">Clements Park and CFB Greenwood</a>.</p>
 <p id="edition" role="status">Reading both editions…</p>
-<div id="totals"></div>
+<div id="totals" aria-label="Browse by province or territory"></div>
 <form id="filters" hidden>
-<label>Province<select id="region"><option value="">Both provinces</option><option value="BC">British Columbia</option><option value="NS">Nova Scotia</option></select></label>
+<label>Province or territory<select id="region"><option value="">All represented places</option></select></label>
 <label>Search either file<input type="search" id="q" placeholder="Name, place, custodian or number"></label>
-<label>Show<select id="scope"><option value="both">In both tools</option><option value="directory">Atlas only</option><option value="listing">Surplus Crown only</option></select></label>
-<a href="./">All shared properties</a>
+<label>Show<select id="scope"><option value="both">Matched to Atlas parcels</option><option value="federal">All federal listings</option><option value="multiple">Multiple listings per number</option><option value="uncovered">Outside Atlas coverage</option><option value="unnumbered">No published number</option><option value="directory">Atlas parcels without a listing</option><option value="listing">Number unmatched within coverage</option></select></label>
+<a href="./">Reset</a>
 </form>
+<div id="coverage"></div>
 <p id="count" role="status"></p><div id="results"></div><button id="more" hidden>Show more properties</button>
 <section class="panel"><h2>What a shared number tells you</h2>
 <p>Both files must give the same province and exact federal property number, including leading zeros. A single number can cover several parcels. Each side shows its own records. An area, building count or map point in the Atlas can describe a much larger site than the housing proposal. Neither a housing designation nor an asking price establishes vacancy, a completed sale or the transfer of an entire parcel.</p>
-<p>Only numbered federal records in the two Atlas provinces qualify. Nova Scotia’s provincial disposal files have separate identifiers. Similar names, nearby points and county labels cannot establish a parcel match. An unmatched number may reflect coverage or timing. Surplus Crown keeps historical listing changes, so read the status before treating a listing as current.</p>
+<p>Outside the two Atlas provinces, the saved parcel files cannot tell us whether a property is in the directory. A listing without a published number appears separately, even when its name resembles another listing. Places without any records in either edition are omitted. Nova Scotia’s provincial disposal files have separate identifiers. Similar names, nearby points and county labels cannot establish a parcel match. An unmatched number may reflect coverage or timing. Surplus Crown keeps historical listing changes, so read the status before treating a listing as current.</p>
 <p><a href="https://open.canada.ca/data/en/dataset/08013e71-101a-457c-af76-c7b13a08ff64">Federal directory</a> · <a href="https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/public-lands-homes/bank-mapping-tool.html">Canada Public Land Bank</a> · <a href="https://open.canada.ca/data/en/dataset/e7a3accb-d419-4d8a-b612-0a601ba4540c">Federal sale listings</a></p>
 <p class="hint">Search runs in this browser. Sharing or reopening the address sends the visible filters to CoolCode.</p></section>
 <noscript>Enable JavaScript to compare the published files, or use the source links above.</noscript>

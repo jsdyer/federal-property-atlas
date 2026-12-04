@@ -1,7 +1,7 @@
 {
   "id": "federal-property-atlas",
   "title": "Federal Property Atlas",
-  "description": "Explore federal parcels, buildings and custodians in BC and Nova Scotia. Compare property numbers with housing and sale files, heritage designations and contaminated sites.",
+  "description": "Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.",
   "category": "places",
   "tags": [
     "property",

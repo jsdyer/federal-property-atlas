@@ -9,7 +9,13 @@ test('exact province and number preserve all parcels and listings, including lea
   {...row,id:'bank-c',province:'Ontario'}, {...row,id:'ns-provincial'},
   {...row,id:'sale-empty',property:''}
  ]);
- assert.equal(groups.length,3);
+ assert.equal(groups.length,5);
+ assert.equal(select(groups,{scope:'uncovered'})[0].region,'ON');
+ assert.equal(select(groups,{scope:'unnumbered'})[0].record,'sale-empty');
+ assert.equal(select(groups,{scope:'multiple'}).length,1);
+ const separate=compare([],['sale-a','bank-b'].map(id=>({...row,id,property:null})));
+ assert.equal(separate.length,2);
+ assert.equal(select(separate,{record:'sale-a'}).length,1);
  const [shared]=select(groups,{scope:'both',q:'cafe different'});
  assert.equal(shared.parcels.length,2);
  assert.equal(shared.listings.length,2);
