@@ -21,7 +21,7 @@ Both tools retain their own weekly refresh. For local comparison testing serve t
 
 The unit is one DFRP parcel. Retain property and parcel numbers, including leading zeros. Building counts and floor areas come directly from the parcel summary. Buildings can have their own construction dates and condition fields. Exact DFRP-to-FCSI site IDs open the companion tool. The eight manually matched properties in the fixed March 2026 Parks Canada edition provide supplementary heritage context. Most rows in that register do not carry a DFRP property number. Do not infer a property’s legal heritage status from a missing match. Vacancy and disposal decisions are outside the directory.
 
-Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
+Choose a region for place suggestions. The list shows both property and parcel numbers. A violet ring marks the mapped point or group containing the selection. Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
 
 ## Sources and verification
 

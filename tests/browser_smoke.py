@@ -32,6 +32,8 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#recordlist button")
+                assert page.locator("#places option").count() > 1
+                assert "Parcel " in page.locator("#recordlist button").first.inner_text()
                 assert page.locator(".leaflet-container").count() == 1
                 page.locator("#order").select_option(index=1)
                 assert page.locator("#recordlist button").count()>0

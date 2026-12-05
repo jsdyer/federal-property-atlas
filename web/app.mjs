@@ -30,7 +30,10 @@ function gridMarkers(){
   if(!bins.has(key))bins.set(key,[]);bins.get(key).push(r);
  }
  for(const group of bins.values()){
-  const first=group[0],cluster=group.length>1, marker=L.circleMarker(first.geo,{radius:cluster?Math.min(18,8+Math.log2(group.length)*1.7):6,weight:2,color:'#fffdf4',fillColor:cluster?'#28554e':'#ac4c23',fillOpacity:.94}).addTo(marks);
+  const first=group[0],cluster=group.length>1, marker=L.circleMarker(first.geo,{radius:cluster?Math.min(18,8+Math.log2(group.length)*1.7):6,weight:2,color:'#fffdf4',fillColor:cluster?'#145370':'#b65312',fillOpacity:.94}).addTo(marks);
+  if(group.includes(selected)) {
+   L.circleMarker(first.geo,{radius:marker.getRadius()+3,weight:3,color:'#401777',fill:false,interactive:false}).addTo(marks);
+  }
   const point=map.latLngToContainerPoint(first.geo);
   marker.bindTooltip(el('span',cluster?group.length+' records':first.title),{
    direction:point.y<=map.getSize().y/2?'bottom':'top',opacity:1
@@ -65,15 +68,20 @@ function frame(){
 function pick(row,move=true){
  selected=row;$('detail').replaceChildren();
  if(row){const d=$('detail');const h=el('h2',row.title);d.append(el('p',row.kind+' · '+row.status,'eyebrow'),h,el('p',[row.place,row.province].filter(Boolean).join(', '),'subtitle'));details(row,d);
-  if(move&&row.geo){map.setView(row.geo,Math.max(12,map.getZoom()));gridMarkers()}
+  if(move&&row.geo){map.setView(row.geo,Math.max(12,map.getZoom()))}
  }else $('detail').append(el('p','No matching record.'));
- drawList();const u=new URL(location.href);if(row)u.searchParams.set('id',row.id);else u.searchParams.delete('id');for(const id of ['query','kind','status','owner','extra','order']){const key=id==='query'?'q':id,val=$(id).value;if(val)u.searchParams.set(key,val);else u.searchParams.delete(key)}history.replaceState(null,'',u);
+ gridMarkers();drawList();const u=new URL(location.href);if(row)u.searchParams.set('id',row.id);else u.searchParams.delete('id');for(const id of ['query','kind','status','owner','extra','order']){const key=id==='query'?'q':id,val=$(id).value;if(val)u.searchParams.set(key,val);else u.searchParams.delete(key)}history.replaceState(null,'',u);
 }
 function drawList(){
  const wrap=$('recordlist');wrap.replaceChildren();
  for(const row of filtered.slice(start,start+perPage)){
   const li=el('li'),btn=el('button');btn.type='button';btn.className=row.id===selected?.id?'active':'';
-  btn.setAttribute('aria-pressed',String(row.id===selected?.id));btn.append(el('strong',row.title),el('small',[row.place,row.province].filter(Boolean).join(' · ')));btn.onclick=()=>pick(row);li.append(btn);wrap.append(li)
+  btn.setAttribute('aria-pressed',String(row.id===selected?.id));btn.append(el('strong',row.title),el('small',[row.place,row.province].filter(Boolean).join(' · ')));btn.append(el('small','Property '+row.property+' · Parcel '+row.parcel));
+  btn.onclick=()=>{
+   pick(row);
+   if(matchMedia('(max-width:680px)').matches)$('detail').focus();
+   else wrap.querySelector('.active')?.focus({preventScroll:true});
+  };li.append(btn);wrap.append(li)
  }
  $('paging').textContent=filtered.length?(start+1)+'–'+Math.min(start+perPage,filtered.length)+' of '+filtered.length.toLocaleString('en-CA'):'0 results';
  $('prev').disabled=start===0;$('next').disabled=start+perPage>=filtered.length;
@@ -85,7 +93,7 @@ function render(fit=true,preferred){
  if(order?.[2])filtered.sort((a,b)=>order[2](a,b)||defaultOrder(a,b));
  start=0;
  const choice=preferred?filtered.find(r=>r.id===preferred):filtered.find(r=>r.id===old)||filtered[0];
- if(choice&&preferred){start=Math.floor(filtered.indexOf(choice)/perPage)*perPage;}
+ if(choice){start=Math.floor(filtered.indexOf(choice)/perPage)*perPage;}
  $('count').textContent=filtered.length.toLocaleString('en-CA')+' matching records · '+filtered.filter(x=>x.geo).length.toLocaleString('en-CA')+' mapped';
  pick(choice,false);if(preferred&&!choice)$('detail').replaceChildren(el('h2','Record unavailable'),el('p','This record ID is absent from the selected region or current filters. Clear filters or select a listed record.'));if(fit)frame();
 }
@@ -95,6 +103,8 @@ async function region(preferred, initial){
  const data=await read('./data/'+g+'.json');if(version!==generation)return;
  records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,...extraTerms(r)].join(' '))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
  options('kind',records.map(r=>r.kind),config.allKind);options('owner',records.map(r=>r.owner),config.allOwner);options('status',records.map(r=>r.status),config.allStatus);
+ const places=[...new Set(records.map(r=>r.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ $('places').replaceChildren(...places.map(place=>new Option(place,place)));
  if(initial)for(const k of ['kind','status','owner','extra','order']){const val=initial.get(k);if([...$(k).options].some(o=>o.value===val))$(k).value=val}
  const u=new URL(location.href);u.searchParams.set('region',g);history.replaceState(null,'',u);render(true,preferred);
 }
