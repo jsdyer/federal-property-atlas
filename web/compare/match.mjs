@@ -8,7 +8,7 @@ export const provinces={
 };
 const codes=new Map(Object.entries(provinces).map(([code,name])=>[folded(name),code]));
 
-export function compare(parcels,listings,coverage=['BC','NS']){
+export function compare(parcels,listings,coverage=Object.keys(provinces)){
  const groups=new Map();
  function add(row,side){
   const region=codes.get(folded(row.province));

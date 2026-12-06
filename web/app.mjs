@@ -1,5 +1,5 @@
 import {folded,selectRows,quote} from './model.mjs';
-import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs?v=regions';
+import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs?v=canada';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
 export {el};
@@ -14,7 +14,7 @@ fetch('./basemap.json').then(r=>r.json()).then(data=>{
 }).catch(()=>{$('mapnote').textContent='The regional outline could not load. Street map and record lists are still available.'});
 tiles.on('tileerror',()=>{$('mapnote').textContent='Some street tiles are unavailable. The regional outlines and record points remain available.'});
 $('streets').onchange=()=>{if($('streets').checked){tiles.addTo(map);map.removeLayer(areas)}else{map.removeLayer(tiles);areas.addTo(map);areas.eachLayer(s=>s.bringToBack())}};
-let records=[], filtered=[],selected=null,start=0,manifest, generation=0;
+let records=[], filtered=[],selected=null,start=0,manifest, generation=0, loading=true;
 const defaultOrder=(a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id);
 const perPage=24;
 function options(id,list,first){
@@ -87,6 +87,7 @@ function drawList(){
  $('prev').disabled=start===0;$('next').disabled=start+perPage>=filtered.length;
 }
 function render(fit=true,preferred){
+ if(loading)return;
  const old=selected?.id;
  filtered=selectRows(records,$('query').value,$('kind').value,$('status').value,$('owner').value,r=>qualifies(r,$('extra').value));
  const order=sorts.find(x=>x[0]===$('order').value);
@@ -100,15 +101,26 @@ function render(fit=true,preferred){
 async function read(file){const r=await fetch(file);if(!r.ok)throw Error('Record file failed');return r.json()}
 async function region(preferred, initial){
  const version=++generation; const g=$('region').value;
- const data=await read('./data/'+g+'.json');if(version!==generation)return;
- records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,...extraTerms(r)].join(' '))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
+ loading=true;records=[];filtered=[];selected=null;start=0;marks.clearLayers();drawList();
+ $('detail').replaceChildren();$('export').disabled=true;
+ $('count').textContent=g==='CA'?'Loading parcels across Canada…':'Loading '+config.groups[g]+'…';
+ const keys=g==='CA'?manifest.groups:[g];
+ let data,names;
+ try{
+  const [files,picks]=await Promise.all([Promise.all(keys.map(k=>read('./data/'+k+'.json'))),read('./familiar.json')]);
+  data=files.flat();names=new Map(picks.map(([,key,name])=>[key,name]));
+  if(!data.length || (g==='CA' && data.length!==manifest.count))throw Error('Incomplete edition');
+ }catch(e){if(version===generation)fail();return}
+ if(version!==generation)return;
+ loading=false;$('export').disabled=false;
+ records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,names.get(r.id),...extraTerms(r)].join(' '))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
  options('kind',records.map(r=>r.kind),config.allKind);options('owner',records.map(r=>r.owner),config.allOwner);options('status',records.map(r=>r.status),config.allStatus);
- const places=[...new Set(records.map(r=>r.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const places=[...new Set(records.flatMap(r=>[r.place,names.get(r.id)]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  $('places').replaceChildren(...places.map(place=>new Option(place,place)));
  if(initial)for(const k of ['kind','status','owner','extra','order']){const val=initial.get(k);if([...$(k).options].some(o=>o.value===val))$(k).value=val}
  const u=new URL(location.href);u.searchParams.set('region',g);history.replaceState(null,'',u);render(true,preferred);
 }
-function fail(){ $('count').textContent='The record file could not load. Reload this page to try again.'; }
+function fail(){ $('export').disabled=true;$('count').textContent='The record file could not load. Reload this page to try again.'; }
 $('region').onchange=()=>{for(const id of ['query','kind','owner','status','extra'])$(id).value='';region().catch(fail)};
 $('query').oninput=()=>render();
 for(const id of ['kind','status','owner','extra','order'])$(id).onchange=()=>render();
@@ -122,12 +134,14 @@ $('export').onclick=()=>{
 async function startApp(){
  manifest=await read('./data/status.json');
  const qs=new URLSearchParams(location.search);
- for(const g of manifest.groups)$('region').add(new Option(config.groups[g]||g,g));
+ $('region').add(new Option('All Canada','CA'));
+ for(const g of [...manifest.groups].sort((a,b)=>config.groups[a].localeCompare(config.groups[b])))$('region').add(new Option(config.groups[g]||g,g));
  $('region').value=manifest.groups.includes(qs.get('region'))?qs.get('region'):config.defaultGroup;
  $('order').replaceChildren(...sorts.map(([v,l])=>new Option(l,v)));
  $('extra').replaceChildren(...config.extras.map(([v,l])=>new Option(l,v)));
- $('retrieved').textContent='Retrieved '+manifest.retrieved+' · '+manifest.count.toLocaleString('en-CA')+' records in this edition';
+ $('retrieved').textContent='Retrieved '+manifest.retrieved+' · '+manifest.count.toLocaleString('en-CA')+' parcels · '+manifest.properties.toLocaleString('en-CA')+' properties · '+manifest.mapped.toLocaleString('en-CA')+' parcels mapped';
  for(const s of manifest.sources)$('sources').append(link(s.name,s.url));
+ $('region').disabled=false;
  $('query').value=qs.has('q')?qs.get('q'):(qs.has('id')?'':config.defaultQuery);
  await region(qs.get('id'),qs);
  if(location.hash==='#detail')$('detail').scrollIntoView();

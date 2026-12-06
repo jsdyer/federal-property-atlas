@@ -2,10 +2,10 @@
 
 [Open Federal Property Atlas](https://coolcode.ca/federal-property-atlas/)
 
-Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.
+Explore Canadian federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.
 
 <!-- coolcode:guide -->
-Open Familiar places to find the Old Town Clock in the Halifax Citadel parcel or compare the custodians of Peggy’s Point and Fisgard lighthouses. Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454.
+Start with Familiar places. Look up the Montréal corporation on the CN Tower parcel, the buildings on Parliament Hill or the office above 83° north on Ward Hunt Island. Search across Canada or choose a province or territory. Try Banff Upper Hot Springs to find a building inside a much larger parcel. Open Brandon in the comparison to see which directory parcel shares a number with a housing proposal and a sale listing.
 <!-- /coolcode:guide -->
 
 ## [Familiar places](https://coolcode.ca/federal-property-atlas/familiar/)
@@ -16,16 +16,22 @@ Edit `web/familiar.json` to add a stable anchor, exact record ID, reader label a
 
 [Follow a federal property](https://coolcode.ca/federal-property-atlas/compare/) reads the deployed editions of both tools when you open it. Try [Port Moody](https://coolcode.ca/federal-property-atlas/compare/?region=BC&property=62889) or [Greenwood](https://coolcode.ca/federal-property-atlas/compare/?region=NS&property=02717). Search either name, filter by province or switch to numbers present in just one tool. Links preserve the search in the address. Reopening or sharing one sends those terms to CoolCode.
 
-The comparison groups by province and the full federal property number, preserving leading zeros and all parcels. A housing proposal can cover only part of a larger property. The two publishers can give different names, points and dates. A shared number alone establishes neither vacancy nor sale. Browse federal listings in every represented province or territory. Try [Brandon](https://coolcode.ca/federal-property-atlas/compare/?region=MB&property=12455) for two listings under one number. Parcel matching covers BC and Nova Scotia only. The comparison labels other places as outside coverage, keeps unnumbered listings separate and excludes provincial disposals. No address or proximity guesses are used.
+The comparison groups by province and the full federal property number, preserving leading zeros and all parcels. A housing proposal can cover only part of a larger property. The two publishers can give different names, points and dates. A shared number alone establishes neither vacancy nor sale. Browse federal listings in every represented province or territory. Try [Brandon](https://coolcode.ca/federal-property-atlas/compare/?region=MB&property=12455) for two listings under one number. Parcel matching covers every province and territory. The comparison keeps unnumbered listings separate and excludes provincial disposals. No address or proximity guesses are used.
 
 Both tools retain their own weekly refresh. For local comparison testing serve their built directories under sibling paths named `federal-property-atlas` and `surplus-crown` on the same origin.
 
 
 ## Using the records
 
-The unit is one DFRP parcel. Retain property and parcel numbers, including leading zeros. Building counts and floor areas come directly from the parcel summary. Buildings can have their own construction dates and condition fields. Exact DFRP-to-FCSI site IDs open the companion tool. The eight manually matched properties in the fixed March 2026 Parks Canada edition provide supplementary heritage context. Most rows in that register do not carry a DFRP property number. Do not infer a property’s legal heritage status from a missing match. Vacancy and disposal decisions are outside the directory.
+The unit is one DFRP parcel. Retain property and parcel numbers, including leading zeros. Building counts and floor areas come directly from the parcel summary. Buildings can have their own construction dates and condition fields. Exact DFRP-to-FCSI site IDs open the companion tool. The 20 manually matched properties in the fixed March 2026 Parks Canada edition provide supplementary heritage context. Most rows in that register do not carry a DFRP property number. Do not infer a property’s legal heritage status from a missing match. Vacancy and disposal decisions are outside the directory.
 
-Choose a region for place suggestions. The list shows both property and parcel numbers. A violet ring marks the mapped point or group containing the selection. Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
+The default All Canada view combines the thirteen regional files. Choosing one province or territory loads only its file and clears any previous local filters. A shared region link without a search opens that whole region. The list shows both property and parcel numbers. A violet ring marks the mapped point or group containing the selection. Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
+
+## Expanding coverage
+
+The domestic filter includes all Canadian provinces and territories. The source also contains properties abroad, which are outside this map. A new domestic label fails the refresh until reviewed. Keep the codes in `scripts/edition.py` and `web/compare/match.mjs` aligned. The collector rejects missing regions and a drop of more than one fifth in any regional parcel count. Investigate changes against the Treasury Board XML before revising checks. Use `COOLCODE_SOURCE_DIR` to replay a local directory containing `dfrp.zip` and `heritage.csv`.
+
+To add a related heritage designation, verify the property number, location and designation against both files before editing `MATCHES` in `scripts/refresh.py`. The link supplies context for the property. The legal designation may cover only part of it. Keep exact IDs and test all links with `python tests/browser_smoke.py` after the normal build. Push code and validated regional files to main for Pages publication.
 
 ## Sources and verification
 

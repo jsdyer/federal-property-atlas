@@ -1,9 +1,183 @@
 [
   [
+    "cn-tower",
+    "33963-00",
+    "CN Tower",
+    "Why does a Montréal corporation appear beside a Toronto landmark? Read the full custodian name, including the parent company, and compare it with the parcel location."
+  ],
+  [
+    "parliament-hill",
+    "08834-00",
+    "Parliament Hill",
+    "Does the Peace Tower get its own row? Open the structures and see which building shares its entry. Compare the recorded years for the East and West Blocks."
+  ],
+  [
     "stanley-park",
     "16938-00",
     "Stanley Park",
     "Why does a Vancouver park appear in a federal inventory? Check the interest and custodian fields below. The directory does not tell you who handles daily park operations."
+  ],
+  [
+    "banff",
+    "15404-01",
+    "Banff National Park",
+    "Why would a national park have hundreds of buildings? Look for employee housing, a barn and the Upper Hot Springs building. Search 15404 to see other parcels in the same park."
+  ],
+  [
+    "signal-hill",
+    "00394-01",
+    "Signal Hill",
+    "Look for Cabot Tower among the sheds and other buildings on this St. John’s parcel. Compare its recorded year with the historic site’s designation date."
+  ],
+  [
+    "province-house",
+    "56523-00",
+    "Province House, Charlottetown",
+    "Does a federal custodian always mean federal ownership? Read the interest field here and compare it with Parliament Hill."
+  ],
+  [
+    "rideau-hall",
+    "02078-00",
+    "Rideau Hall",
+    "How many times does Rideau Hall appear in the structure list? Several rows share the name and carry different years. One year cannot capture the history of the residence."
+  ],
+  [
+    "rideau-canal",
+    "09412-01",
+    "Rideau Canal",
+    "Who lived beside the locks? Look for the lockmasters’ houses. Search 09412 to see how the directory splits the canal across parcels."
+  ],
+  [
+    "pearson",
+    "45263-00",
+    "Toronto Pearson Airport, Terminal 1",
+    "The directory gives Terminal 1 its own parcel entry in Mississauga. Try searching Pearson to see what else has a separate number."
+  ],
+  [
+    "museum-of-history",
+    "54528-00",
+    "Canadian Museum of History",
+    "What else counts as part of a museum? Find the garage and the curatorial building beside the museum building on this Gatineau parcel."
+  ],
+  [
+    "plains-of-abraham",
+    "05815-01",
+    "Plains of Abraham",
+    "Which federal body looks after this part of Québec City? The building list includes a security station and greenhouse storage."
+  ],
+  [
+    "lachine-canal",
+    "06959-02",
+    "Lachine Canal",
+    "Look for the lockhouse at St. Gabriel and the blacksmiths’ workshop. Which structures does the directory date to this century?"
+  ],
+  [
+    "fort-chambly",
+    "06707-00",
+    "Fort Chambly",
+    "Compare the construction year assigned to the fort and interior court with the date of its national historic designation."
+  ],
+  [
+    "jasper",
+    "15412-02",
+    "Jasper National Park",
+    "How much of a park’s building list is staff accommodation? Look for employee housing among the garages and offices. This inventory cannot establish which buildings are standing today."
+  ],
+  [
+    "the-forks",
+    "56481-00",
+    "The Forks, Winnipeg",
+    "What does the federal parcel cover at The Forks? The short structure list includes storage containers. Nearby attractions can belong to other properties."
+  ],
+  [
+    "lower-fort-garry",
+    "12705-00",
+    "Lower Fort Garry",
+    "Why is a water plant in a fort’s building list? Look at the construction years to see how modern services appear alongside historic buildings."
+  ],
+  [
+    "riding-mountain",
+    "12897-01",
+    "Riding Mountain National Park",
+    "Look for summer arts facilities and a doctor’s garage in the Wasagaming records. What else would you need to keep a town inside a park running?"
+  ],
+  [
+    "batoche",
+    "14442-01",
+    "Batoche",
+    "Find the church and the visitor centre. Their recorded construction years are more than a century apart."
+  ],
+  [
+    "grasslands",
+    "13478-01",
+    "Grasslands National Park",
+    "Look for the Dixon barn, machinery shed and house. Compare their years to see the different generations of ranch buildings recorded here."
+  ],
+  [
+    "fundy",
+    "03863-01",
+    "Fundy National Park",
+    "Would you expect a golf pro shop and a swimming pool bath house on a national park parcel? Look for both in the building list."
+  ],
+  [
+    "fort-beausejour",
+    "04272-00",
+    "Fort Beauséjour – Fort Cumberland",
+    "The inventory records picnic pavilions and a museum. Their construction dates tell you about visitors to the site, rather than the age of the fort."
+  ],
+  [
+    "dalvay",
+    "02087-03",
+    "Dalvay, Prince Edward Island National Park",
+    "Look beyond the hotel cottages for a chef’s building, a laundromat and a Governor General’s cottage."
+  ],
+  [
+    "cape-spear",
+    "00345-01",
+    "Cape Spear Lighthouse",
+    "Find the row called 1836 Lighthouse. The construction year field says 1835. The directory preserves both labels without explaining the difference."
+  ],
+  [
+    "lanse-aux-meadows",
+    "01725-00",
+    "L’Anse aux Meadows",
+    "Why are the dates so recent at a Norse site? Look at which buildings the directory counts, including the visitor centre and a service building for the sod hut."
+  ],
+  [
+    "klondike",
+    "19958-00",
+    "S.S. Klondike",
+    "Can you date a ship from this entry? The three building rows describe the theatre, boat shed and visitor centre in Whitehorse."
+  ],
+  [
+    "robert-service",
+    "20022-00",
+    "Robert Service Cabin",
+    "This Dawson parcel has a single cabin. Search Dawson Historical Complex to find separate records for the post office, theatre and other buildings."
+  ],
+  [
+    "nahanni",
+    "20901-01",
+    "Nahanni National Park Reserve",
+    "Find the warden cabins at Deadman Valley, Sunblood and Rabbit Kettle. A single map point represents the parcel even when the buildings have different location names."
+  ],
+  [
+    "pingo",
+    "20229-00",
+    "Pingo Canadian Landmark",
+    "Why does a parking parcel have a building? The Tuktoyaktuk record lists a pavilion. Search Pingo for the separate dock and boat launch."
+  ],
+  [
+    "quttinirpaaq",
+    "56482-00",
+    "Quttinirpaaq National Park",
+    "Where do people sleep and work in a High Arctic park? Look for sleeping quarters, offices and Lake Hazen entries in the structure list."
+  ],
+  [
+    "ward-hunt",
+    "16029-00",
+    "Ward Hunt Island",
+    "How far north does the directory go? This parcel above 83° north lists an office and a storage building. Compare it with the other Quttinirpaaq entry."
   ],
   [
     "halifax-citadel",

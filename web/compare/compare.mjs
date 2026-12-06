@@ -1,4 +1,4 @@
-import {compare,select,provinces} from './match.mjs?v=regions';
+import {compare,select,provinces} from './match.mjs?v=canada';
 import {facts,href,node} from '../view.mjs';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -58,8 +58,9 @@ function render(reset){
  const region=filters.region;
  $('coverage').textContent=region&&!coverage.includes(region)
   ? 'Only federal listings are available here. Parcel details are outside this Atlas edition.'
-  : 'Match parcels by province and federal number in BC and Nova Scotia. Choose All federal listings to include other places and sites without numbers.';
- if(region)href($('coverage'),'Explore '+provinces[region]+' on the Surplus Crown map →',
+  : 'Match parcels by province or territory and federal number. Choose All federal listings to include sites without numbers.';
+ if(region&&coverage.includes(region))href($('coverage'),'Explore all '+provinces[region]+' parcels on the Atlas map →','../?region='+region);
+ if(region&&groups.some(g=>g.region===region&&g.listings.length))href($('coverage'),'Explore '+provinces[region]+' on the Surplus Crown map →',
                 '/surplus-crown/?'+new URLSearchParams({province:provinces[region]}));
  $('count').textContent=rows.length
   ? num(rows.length)+' matching '+(rows.length===1?'group':'groups')+' · showing '+num(Math.min(limit,rows.length))+
@@ -80,10 +81,11 @@ async function start(){
  const parcels=(await Promise.all(coverage.map(k=>read('../data/'+k+'.json')))).flat();
  if(atlas.count!==parcels.length||surplus.count!==records.length)throw Error('Incomplete edition');
  groups=compare(parcels,records,coverage);
+ if(coverage.length<Object.keys(provinces).length)$('scope').add(new Option('Outside Atlas coverage','uncovered'));
  const shared=groups.filter(g=>g.scope==='both');
  const total=groups.reduce((n,g)=>n+g.listings.length,0);
  const places=Object.keys(provinces).filter(region=>groups.some(g=>g.region===region));
- $('edition').textContent=num(total)+' federal listing records across '+places.length+' provinces and territories, including retained history. '+shared.length+' property numbers match Atlas parcels. Atlas retrieved '+atlas.retrieved+' · Surplus Crown retrieved '+surplus.retrieved+'.';
+ $('edition').textContent=num(total)+' federal listing records, including retained history. The Atlas covers '+coverage.length+' provinces and territories. '+shared.length+' property numbers match Atlas parcels. Atlas retrieved '+atlas.retrieved+' · Surplus Crown retrieved '+surplus.retrieved+'.';
  for(const region of places){
   const local=groups.filter(g=>g.region===region);
   const count=local.reduce((n,g)=>n+g.listings.length,0);
@@ -91,8 +93,9 @@ async function start(){
   const label=provinces[region]+' · '+num(count)+(count===1?' listing':' listings');
   const note=coverage.includes(region)?num(matches)+' matched property numbers':'Listings only';
   $('region').add(new Option(provinces[region],region));
-  const a=node('a','');a.href='?region='+region+'&scope=federal';
-  a.append(node('strong',label),node('small',note));
+  const a=node('a','');a.href='?region='+region+'&scope='+(count?'federal':'directory');
+  const parcelCount=local.reduce((n,g)=>n+g.parcels.length,0);
+  a.append(node('strong',label),node('small',num(parcelCount)+' parcels · '+note));
   $('totals').append(a);
  }
  $('region').value=places.includes(params.get('region'))?params.get('region'):'';
@@ -103,7 +106,8 @@ async function start(){
  $('filters').onsubmit=e=>e.preventDefault();
  $('filters').oninput=e=>{
   if(e.target.id==='region'){
-   $('scope').value=$('region').value?'federal':'both';
+   const region=$('region').value;
+   $('scope').value=!region?'both':groups.some(g=>g.region===region&&g.listings.length)?'federal':'directory';
    if(property||record)$('q').value='';
   }
   render(true);

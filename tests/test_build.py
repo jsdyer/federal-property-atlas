@@ -31,7 +31,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('&lt;img', page)
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css?v=familiar"', page)
+        self.assertIn('href="./style.css?v=canada"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
@@ -47,6 +47,10 @@ class BuildTests(unittest.TestCase):
         self.assertIn('./familiar/',(dist/'index.html').read_text())
         self.assertIn('class="open-record"',page)
         self.assertIn('class="evidence"',page)
+        for region in json.loads((dist/'data/status.json').read_text())['groups']:
+            self.assertIn(f'href="#region-{region}"',page)
+            self.assertIn(f'id="region-{region}"',page)
+            self.assertIn(f'../?region={region}&amp;q=',page)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

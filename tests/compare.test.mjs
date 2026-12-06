@@ -8,7 +8,7 @@ test('exact province and number preserve all parcels and listings, including lea
   {...row,id:'bank-b',province:'British Columbia'},
   {...row,id:'bank-c',province:'Ontario'}, {...row,id:'ns-provincial'},
   {...row,id:'sale-empty',property:''}
- ]);
+ ],['BC','NS']);
  assert.equal(groups.length,5);
  assert.equal(select(groups,{scope:'uncovered'})[0].region,'ON');
  assert.equal(select(groups,{scope:'unnumbered'})[0].record,'sale-empty');

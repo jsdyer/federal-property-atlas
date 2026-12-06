@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-12-02",
-  "count": 4338,
-  "mapped": 4046,
+  "retrieved": "2026-12-06",
+  "count": 18565,
+  "mapped": 17183,
   "sources": [
     {
       "name": "Directory of Federal Real Property",
@@ -14,9 +14,20 @@
       "download": "https://open.canada.ca/data/dataset/49d5ba7d-d860-40d9-9183-892979e4acbe/resource/682d1e12-26dd-4d30-bb40-f04658502bcd/download/dataset-of-federal-heritage-designations-as-of-march-31-2026.csv"
     }
   ],
-  "properties": 4150,
+  "properties": 17714,
   "groups": [
+    "AB",
     "BC",
-    "NS"
+    "MB",
+    "NB",
+    "NL",
+    "NS",
+    "NT",
+    "NU",
+    "ON",
+    "PE",
+    "QC",
+    "SK",
+    "YT"
   ]
 }

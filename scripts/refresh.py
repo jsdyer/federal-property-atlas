@@ -7,7 +7,8 @@ def records(raw):
         sites=[s.get('FederalSiteIdentifier') for s in site.findall('.//FederalContaminatedSites/Site') if s.get('FederalSiteIdentifier')]
         for p in site.findall('Parcels/Parcel'):
             prov=txt(p,'Location/Province_E')
-            if prov not in PROVINCES:continue
+            if p.find('Location').get('type') == 'foreign':continue
+            if prov not in PROVINCES:raise ValueError('Unexpected domestic region: '+prov)
             key=p.get('Number')
             if not property_id or key is None:raise ValueError('Missing parcel identifier')
             buildings=[(txt(s,'Structure_Name_E'),txt(s,'Construction_Year'),txt(s,'Condition_E')) for s in p.findall('Structures/Structure')]
@@ -22,11 +23,14 @@ HERITAGE_PAGE='https://open.canada.ca/data/en/dataset/49d5ba7d-d860-40d9-9183-89
 HERITAGE=HERITAGE_PAGE.replace('/en/','/')+'/resource/682d1e12-26dd-4d30-bb40-f04658502bcd/download/dataset-of-federal-heritage-designations-as-of-march-31-2026.csv'
 # Reviewed property-to-designation references in Parks Canada’s March 2026 edition.
 MATCHES={'17454':['98','8083','14432'],'17109':['87'],'17414':['99'],'02990':['278'],
-         '03640':['303'],'02893':['299'],'02778':['318'],'02991':['281']}
+         '03640':['303'],'02893':['299'],'02778':['318'],'02991':['281'],
+         '12705':['131'],'56481':['151'],'00345':['219'],'01725':['236'],'00394':['244'],
+         '09412':['503'],'56523':['580'],'06707':['602'],'06959':['627'],'14442':['731'],
+         '19958':['782'],'02078':['2710']}
 def join_heritage(rows,raw):
     import csv,io
     entries={r['Directory of Federal Heritage Designations Identifier']:r for r in csv.DictReader(io.StringIO(raw.decode('cp1252',errors='replace')))}
-    matches=0
+    matches=set()
     for row in rows:
         refs=MATCHES.get(row['property'],[])
         row['heritage']=[]
@@ -34,10 +38,18 @@ def join_heritage(rows,raw):
             r=entries[key]
             if r['Province or territory']!=row['province']:raise ValueError('Heritage reference changed')
             row['heritage'].append([key,r['Designation name'],r['Designation type'],r['Designation date']])
-        matches+=bool(refs)
-    if matches<len(MATCHES):raise ValueError('A reviewed property reference vanished')
+        if refs:matches.add(row['property'])
+    if matches!=set(MATCHES):raise ValueError('A reviewed property reference vanished')
 if __name__=='__main__':
     rows=list(records(source(URL,'dfrp.zip')))
     join_heritage(rows,source(HERITAGE,'heritage.csv'))
-    if set(r['group'] for r in rows)!=set(PROVINCES.values()) or len(rows)<3000:raise ValueError('Unexpected regional coverage')
+    from collections import Counter
+    from edition import ROOT
+    import gzip,json
+    counts=Counter(r['group'] for r in rows)
+    if set(counts)!=set(PROVINCES.values()) or len(rows)<15000:raise ValueError('Unexpected regional coverage')
+    for group,count in counts.items():
+        old=ROOT/'data'/(group+'.json.gz')
+        if old.exists() and count<.8*len(json.loads(gzip.decompress(old.read_bytes()))):
+            raise ValueError('Review large parcel count drop in '+group)
     save(rows,[{'name':'Directory of Federal Real Property','url':CATALOG,'download':URL},{'name':'Parks Canada heritage designations (March 2026)','url':HERITAGE_PAGE,'download':HERITAGE}],{'properties':len({r['property'] for r in rows})})

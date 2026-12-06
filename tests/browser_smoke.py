@@ -35,6 +35,15 @@ def main():
                 assert page.locator("#places option").count() > 1
                 assert "Parcel " in page.locator("#recordlist button").first.inner_text()
                 assert page.locator(".leaflet-container").count() == 1
+                assert page.locator('#region option').count()==14
+                assert page.input_value('#region')=='CA'
+                page.fill('#query','CN Tower')
+                page.wait_for_function("document.querySelector('#recordlist').innerText.includes('CN Tower')")
+                page.select_option('#region','NU')
+                page.wait_for_function("document.querySelector('#recordlist').innerText.includes('Nunavut')")
+                page.reload()
+                page.wait_for_selector('#recordlist button')
+                assert page.input_value('#region')=='NU' and not page.input_value('#query')
                 page.locator("#order").select_option(index=1)
                 assert page.locator("#recordlist button").count()>0
                 page.locator("#query").fill("zzzz-no-such-match")
@@ -50,7 +59,7 @@ def main():
                 page.select_option("#region","BC")
                 page.locator("#query").fill("Fisgard")
                 page.wait_for_function("document.querySelector('#detail h2')?.textContent.toLowerCase().includes('fisgard')")
-                assert "Reviewed Parks Canada designations" in page.locator("#detail").inner_text()
+                assert "Related Parks Canada designations" in page.locator("#detail").inner_text()
                 page.reload()
                 page.wait_for_function("document.querySelector('#detail h2')?.textContent.toLowerCase().includes('fisgard')")
                 page.screenshot(path=str(screenshots / "desktop.png"))
@@ -70,7 +79,9 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.select_option('#region','MB')
                 assert 'Brandon' in page.locator('#results').inner_text()
-                assert 'no parcel file' in page.locator('#results').inner_text()
+                assert 'GC Site - Brandon' in page.locator('#results').inner_text()
+                assert page.locator('.sides a').first.get_attribute('href').startswith('../?region=MB')
+                assert 'matched property numbers' in page.locator('#totals').inner_text()
                 page.reload()
                 page.wait_for_selector('#results article')
                 assert page.input_value('#scope') == 'federal'

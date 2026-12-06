@@ -8,7 +8,12 @@ from urllib.request import Request, urlopen
 import gzip, json, os, zipfile, xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PROVINCES = {'British Columbia':'BC', 'Nova Scotia':'NS'}
+PROVINCES = {
+    'Alberta':'AB', 'British Columbia':'BC', 'Manitoba':'MB', 'New Brunswick':'NB',
+    'Newfoundland and Labrador':'NL', 'Northwest Territories':'NT', 'Nova Scotia':'NS',
+    'Nunavut':'NU', 'Ontario':'ON', 'Prince Edward Island':'PE', 'Quebec':'QC',
+    'Saskatchewan':'SK', 'Yukon':'YT',
+}
 def source(url, name):
     cached = os.environ.get('COOLCODE_SOURCE_DIR')
     if cached:
