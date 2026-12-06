@@ -1,0 +1,74 @@
+[
+  [
+    "stanley-park",
+    "16938-00",
+    "Stanley Park",
+    "Why does a Vancouver park appear in a federal inventory? Check the interest and custodian fields below. The directory does not tell you who handles daily park operations."
+  ],
+  [
+    "halifax-citadel",
+    "02991-00",
+    "Halifax Citadel",
+    "Look for the Old Town Clock in the structure list. The construction year belongs to the listed structure. You cannot date the whole landmark from that one field."
+  ],
+  [
+    "peggys-point",
+    "02839-00",
+    "Peggy’s Point Lighthouse",
+    "Who holds the lighthouse parcel? Compare the custodian here with the one at Fisgard Lighthouse in BC."
+  ],
+  [
+    "fort-langley",
+    "16574-00",
+    "Fort Langley",
+    "How old are the buildings you see today? Open the parcel and compare the recorded years for the Bighouse and Cooperage."
+  ],
+  [
+    "sable-island",
+    "20232-00",
+    "Sable Island",
+    "What needs a building on an island known for its horses? Look for the warehouse and fuel storage among the structures. The directory uses Halifax as its place label."
+  ],
+  [
+    "yvr",
+    "16781-01",
+    "Vancouver International Airport",
+    "What land and buildings appear together at YVR? Check the terminal entry. The federal custodian and the organization running an airport can be different."
+  ],
+  [
+    "fisgard",
+    "17454-00",
+    "Fisgard Lighthouse",
+    "Find the keepers’ house and compare its construction year with the heritage designation date."
+  ],
+  [
+    "louisbourg",
+    "03640-00",
+    "Fortress of Louisbourg",
+    "Why are so many dates surprisingly recent? Look at the barracks and stables. The directory dates individual structures, even at a much older historic site."
+  ],
+  [
+    "georges-island",
+    "02990-00",
+    "Georges Island",
+    "What was stored on this Halifax Harbour island? The structure names include an artillery store and a coal storage building."
+  ],
+  [
+    "steveston",
+    "56486-00",
+    "Gulf of Georgia Cannery",
+    "Look for the dryer shed and oil drum shed in the building list. Their dates tell different parts of the Steveston cannery story."
+  ],
+  [
+    "cape-breton-highlands",
+    "03842-01",
+    "Cape Breton Highlands",
+    "One park can have multiple parcels. Search property 03842 to compare them before treating the land area here as the whole park."
+  ],
+  [
+    "pacific-rim",
+    "17800-01",
+    "Pacific Rim",
+    "Look for the Green Point kiosk. Search 17800 for the other parcels recorded under the same park number."
+  ]
+]

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from familiar import gallery
 from html import escape
 from page_metadata import publish_metadata
 import json
@@ -63,8 +64,9 @@ def build(root=ROOT):
             page = page.replace(placeholder, escape(tool[key], quote=True))
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        page = page.replace("<!-- familiar -->",gallery(stage,tool))
         index.write_text(page, encoding="utf-8")
-        urls=['https://coolcode.ca/federal-property-atlas/'+suffix for suffix in ('','compare/')]
+        urls=['https://coolcode.ca/federal-property-atlas/'+suffix for suffix in ('','compare/','familiar/')]
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
             ''.join('<url><loc>'+url+'</loc></url>' for url in urls)+'</urlset>')
         publish_metadata(stage, tool["id"], tool["title"])

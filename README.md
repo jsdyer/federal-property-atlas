@@ -5,8 +5,12 @@
 Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.
 
 <!-- coolcode:guide -->
-Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454.
+Open Familiar places to find the Old Town Clock in the Halifax Citadel parcel or compare the custodians of Peggy’s Point and Fisgard lighthouses. Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454.
 <!-- /coolcode:guide -->
+
+## [Familiar places](https://coolcode.ca/federal-property-atlas/familiar/)
+
+Edit `web/familiar.json` to add a stable anchor, exact record ID, reader label and question or observation. Check the story against the current source before changing it. The first three available places appear beside the search. Each build reads current fields from the edition and skips missing IDs. Removing a record cannot establish a sale. Use the normal build and publication procedure below.
 
 ## Compare the two federal files
 

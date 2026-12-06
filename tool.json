@@ -1,7 +1,7 @@
 {
   "id": "federal-property-atlas",
   "title": "Federal Property Atlas",
-  "description": "Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.",
+  "description": "Explore federal land from Stanley Park to the Halifax Citadel. Inspect BC and Nova Scotia parcels, buildings and custodians, then compare federal housing and sale records.",
   "category": "places",
   "tags": [
     "property",
@@ -11,7 +11,19 @@
     "BC",
     "Nova Scotia",
     "federal property number",
-    "housing sites"
+    "housing sites",
+    "Stanley Park",
+    "Halifax Citadel",
+    "Peggy’s Point Lighthouse",
+    "Fort Langley",
+    "Sable Island",
+    "Vancouver International Airport",
+    "Fisgard Lighthouse",
+    "Fortress of Louisbourg",
+    "Georges Island",
+    "Gulf of Georgia Cannery",
+    "Cape Breton Highlands",
+    "Pacific Rim"
   ],
   "icon": "map",
   "url": "/federal-property-atlas/",
