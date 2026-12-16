@@ -7,3 +7,12 @@ test('Filtering combines accent-insensitive search with structured values',()=>{
  assert.deepEqual(selectRows([r],'etage','','Leased','',()=>true),[]);
 });
 test('Blank figures and zeroes remain distinct',()=>{assert.equal(knownSum([null]),null);assert.equal(knownSum([null,0]),0);assert.equal(quote('a"b'),'"a""b"')});
+
+import {siteLink} from '../web/project.mjs';
+test('property links preserve the full site ID and use the inventory region',()=>{
+ const regions={'00012835':'MB','04014001':null};
+ assert.equal(siteLink('00012835','NU',regions).url,'https://coolcode.ca/toxic-ground/?region=MB&id=00012835#detail');
+ assert.equal(siteLink('00012835','MB',regions).url,'https://coolcode.ca/toxic-ground/?region=MB&id=00012835#detail');
+ assert.equal(siteLink('00000001','BC',regions).url,'https://coolcode.ca/toxic-ground/?region=BC&id=00000001#detail');
+ assert.equal(siteLink('04014001','NB',regions).url,'https://coolcode.ca/contaminatedplaces/?site=04014001#details');
+});

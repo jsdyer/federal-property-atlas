@@ -23,18 +23,19 @@ Both tools retain their own weekly refresh. For local comparison testing serve t
 
 ## Using the records
 
-The unit is one DFRP parcel. Retain property and parcel numbers, including leading zeros. Building counts and floor areas come directly from the parcel summary. Buildings can have their own construction dates and condition fields. Exact DFRP-to-FCSI site IDs open the companion tool. The 20 manually matched properties in the fixed March 2026 Parks Canada edition provide supplementary heritage context. Most rows in that register do not carry a DFRP property number. Do not infer a property’s legal heritage status from a missing match. Vacancy and disposal decisions are outside the directory.
+The unit is one DFRP parcel. Retain property and parcel numbers, including leading zeros. Building counts and floor areas come directly from the parcel summary. Buildings can have their own construction dates and condition fields. Site IDs are attached to the whole property. Properties can cross provincial borders. The importer verifies each linked site ID and full property number against the Federal Contaminated Sites Inventory, then uses the region listed for that site in Toxic Ground. Sites without a recognized domestic region open by exact ID in Contaminated Places. The 20 manually matched properties in the fixed March 2026 Parks Canada edition provide supplementary heritage context. Most rows in that register do not carry a DFRP property number. Do not infer a property’s legal heritage status from a missing match. Vacancy and disposal decisions are outside the directory.
 
 The default All Canada view combines the thirteen regional files. Choosing one province or territory loads only its file and clears any previous local filters. A shared region link without a search opens that whole region. The list shows both property and parcel numbers. A violet ring marks the mapped point or group containing the selection. Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
 
 ## Expanding coverage
 
-The domestic filter includes all Canadian provinces and territories. The source also contains properties abroad, which are outside this map. A new domestic label fails the refresh until reviewed. Keep the codes in `scripts/edition.py` and `web/compare/match.mjs` aligned. The collector rejects missing regions and a drop of more than one fifth in any regional parcel count. Investigate changes against the Treasury Board XML before revising checks. Use `COOLCODE_SOURCE_DIR` to replay a local directory containing `dfrp.zip` and `heritage.csv`.
+The domestic filter includes all Canadian provinces and territories. The source also contains properties abroad, which are outside this map. A new domestic label fails the refresh until reviewed. Keep the codes in `scripts/edition.py` and `web/compare/match.mjs` aligned. The collector rejects missing regions and a drop of more than one fifth in any regional parcel count. Investigate changes against the Treasury Board XML before revising checks. Use `COOLCODE_SOURCE_DIR` to replay a local directory containing `dfrp.zip`, `heritage.csv` and `fcsi.zip`.
 
 To add a related heritage designation, verify the property number, location and designation against both files before editing `MATCHES` in `scripts/refresh.py`. The link supplies context for the property. The legal designation may cover only part of it. Keep exact IDs and test all links with `python tests/browser_smoke.py` after the normal build. Push code and validated regional files to main for Pages publication.
 
 ## Sources and verification
 
+- [Federal Contaminated Sites Inventory](https://open.canada.ca/data/en/dataset/1d42f7b9-1549-40aa-8ac6-0e0302ff2902)
 - [Directory of Federal Real Property](https://open.canada.ca/data/en/dataset/08013e71-101a-457c-af76-c7b13a08ff64)
 - [Parks Canada heritage designations (March 2026)](https://open.canada.ca/data/en/dataset/49d5ba7d-d860-40d9-9183-892979e4acbe)
 

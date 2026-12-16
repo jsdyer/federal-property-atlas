@@ -126,6 +126,20 @@ def main():
                     assert page.locator('#recordlist button').count()==1
                     assert page.locator('#detail h2').inner_text()==page.locator('#recordlist .active strong').inner_text()
                 assert not errors,errors
+                # Test routing with a controlled response independent of future source edits.
+                status=json.loads((ROOT / 'dist/data/status.json').read_text())
+                status['siteRegions']={'00012835':'MB','04014001':None}
+                page.route('**/data/status.json', lambda route:route.fulfill(json=status))
+                parcel=json.loads((ROOT / 'dist/data/NU.json').read_text())[0]
+                parcel.update(id='example-00', contaminated=['00012835','04014001'])
+                page.route('**/data/NU.json',lambda route:route.fulfill(json=[parcel]))
+                page.goto(base+'?region=NU&id=example-00')
+                target=page.locator('#detail a[href*="toxic-ground"]')
+                assert target.get_attribute('href').endswith('?region=MB&id=00012835#detail')
+                assert 'Manitoba' in target.inner_text()
+                assert page.locator('#detail a[href*="contaminatedplaces"]').get_attribute('href').endswith('?site=04014001#details')
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert not errors,errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")
         finally:
