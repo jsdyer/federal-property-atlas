@@ -57,3 +57,7 @@ header{background-color:#e6f4f5;background-image:linear-gradient(#28788710 1px,t
 .region-links a{display:block;padding:.65rem .8rem;background:var(--tint);border-left:3px solid var(--brand);font-weight:650}
 .familiar-region{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
 .familiar-region h2{margin:.2rem 0}
+
+#search-note {padding:.8rem 1rem;background:#fff8dd;border-left:4px solid var(--accent);overflow-wrap:anywhere}
+#search-note p {margin:0 0 .5rem}
+#search-note button {margin:0 .8rem .25rem 0}

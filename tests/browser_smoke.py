@@ -37,6 +37,16 @@ def main():
                 assert page.locator(".leaflet-container").count() == 1
                 assert page.locator('#region option').count()==14
                 assert page.input_value('#region')=='CA'
+                page.fill('#query','Overnight Park')
+                page.locator('#search-note button').wait_for()
+                page.locator('#search-note button').click()
+                assert page.input_value('#query') == '"Overnight Park"'
+                assert "q=%22Overnight+Park%22" in page.url
+                page.fill('#query','"no site 987654321"')
+                assert page.locator('#count').inner_text().startswith('0 matching')
+                assert '/surplus-crown/?region=CA&q=no+site+987654321' in page.locator('#search-note a').get_attribute('href')
+                page.fill('#query','"CN Tower"')
+                page.wait_for_function("document.querySelector('#recordlist').innerText.includes('CN Tower')")
                 page.fill('#query','CN Tower')
                 page.wait_for_function("document.querySelector('#recordlist').innerText.includes('CN Tower')")
                 page.select_option('#region','NU')

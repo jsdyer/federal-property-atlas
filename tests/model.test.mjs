@@ -16,3 +16,16 @@ test('property links preserve the full site ID and use the inventory region',()=
  assert.equal(siteLink('00000001','BC',regions).url,'https://coolcode.ca/toxic-ground/?region=BC&id=00000001#detail');
  assert.equal(siteLink('04014001','NB',regions).url,'https://coolcode.ca/contaminatedplaces/?site=04014001#details');
 });
+
+test('quoted names distinguish Shannon Park from parking at Shannon Hill',()=>{
+ const parking={search:folded('BIO Overnight Parking Lot and Shannon Hill MCTS Centre')};
+ const name={search:folded('Shannon Park - Block 7')};
+ const unrelated={search:folded('Shannon\nPark')};
+ const rows=[parking,name,unrelated];
+ const search=q=>selectRows(rows,q,'','','',()=>true);
+ assert.deepEqual(search('Shannon Park'),rows);
+ assert.deepEqual(search('"Shannon Park"'),[name]);
+ assert.deepEqual(search('"SHANNÓN   PARK"'),[name]);
+ assert.deepEqual(search('"Shannon Par"'),[]);
+ assert.deepEqual(search('"Park"'),[name,unrelated]);
+});

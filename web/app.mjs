@@ -1,4 +1,4 @@
-import {folded,selectRows,quote} from './model.mjs';
+import {folded,selectRows,quote,phrase,phraseTest} from './model.mjs?v=phrase';
 import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs?v=site-regions';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
@@ -86,21 +86,48 @@ function drawList(){
  $('paging').textContent=filtered.length?(start+1)+'–'+Math.min(start+perPage,filtered.length)+' of '+filtered.length.toLocaleString('en-CA'):'0 results';
  $('prev').disabled=start===0;$('next').disabled=start+perPage>=filtered.length;
 }
+function explainSearch() {
+ const note=$('search-note'), raw=$('query').value.trim();
+ const exact=phrase(raw), name=exact||raw;
+ note.hidden=true;
+ note.replaceChildren();
+ if (!name || name.includes('"') || (!exact && !/\s/.test(name))) return;
+ const count=exact ? filtered.length : filtered.filter(phraseTest(name)).length;
+ if (!exact && filtered.length && count===filtered.length) return;
+ const message=!count
+  ? 'No parcel in these filters contains the full phrase “'+name+'”.'
+  : count.toLocaleString('en-CA')+' with the full phrase “'+name+'”.';
+ note.append(el('p',message+(!exact && filtered.length?' The list can match separate words and parts of words in different fields.':'')));
+ const toggle=el('button',exact?'Search words separately':'Require full phrase');
+ toggle.onclick=()=>{
+   $('query').value=exact?name:'"'+name+'"';
+   render();
+   $('query').focus();
+ };
+ note.append(toggle);
+ if (!count) {
+   const params=new URLSearchParams({region:$('region').value,q:name});
+   note.append(link('Search housing and sale listings in Surplus Crown →','https://coolcode.ca/surplus-crown/?'+params));
+ }
+ note.hidden=false;
+}
 function render(fit=true,preferred){
  if(loading)return;
  const old=selected?.id;
  filtered=selectRows(records,$('query').value,$('kind').value,$('status').value,$('owner').value,r=>qualifies(r,$('extra').value));
+ explainSearch();
  const order=sorts.find(x=>x[0]===$('order').value);
  if(order?.[2])filtered.sort((a,b)=>order[2](a,b)||defaultOrder(a,b));
  start=0;
  const choice=preferred?filtered.find(r=>r.id===preferred):filtered.find(r=>r.id===old)||filtered[0];
  if(choice){start=Math.floor(filtered.indexOf(choice)/perPage)*perPage;}
- $('count').textContent=filtered.length.toLocaleString('en-CA')+' matching records · '+filtered.filter(x=>x.geo).length.toLocaleString('en-CA')+' mapped';
+ $('count').textContent=filtered.length.toLocaleString('en-CA')+(filtered.length===1?' matching record · ':' matching records · ')+filtered.filter(x=>x.geo).length.toLocaleString('en-CA')+' mapped';
  pick(choice,false);if(preferred&&!choice)$('detail').replaceChildren(el('h2','Record unavailable'),el('p','This record ID is absent from the selected region or current filters. Clear filters or select a listed record.'));if(fit)frame();
 }
 async function read(file){const r=await fetch(file);if(!r.ok)throw Error('Record file failed');return r.json()}
 async function region(preferred, initial){
  const version=++generation; const g=$('region').value;
+ $('search-note').hidden=true;
  loading=true;records=[];filtered=[];selected=null;start=0;marks.clearLayers();drawList();
  $('detail').replaceChildren();$('export').disabled=true;
  $('count').textContent=g==='CA'?'Loading parcels across Canada…':'Loading '+config.groups[g]+'…';
@@ -113,7 +140,7 @@ async function region(preferred, initial){
  }catch(e){if(version===generation)fail();return}
  if(version!==generation)return;
  loading=false;$('export').disabled=false;
- records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,names.get(r.id),...extraTerms(r)].join(' '))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
+ records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,names.get(r.id),...extraTerms(r)].join('\n'))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
  options('kind',records.map(r=>r.kind),config.allKind);options('owner',records.map(r=>r.owner),config.allOwner);options('status',records.map(r=>r.status),config.allStatus);
  const places=[...new Set(records.flatMap(r=>[r.place,names.get(r.id)]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  $('places').replaceChildren(...places.map(place=>new Option(place,place)));

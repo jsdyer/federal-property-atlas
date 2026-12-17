@@ -6,7 +6,10 @@ Explore Canadian federal parcels, buildings and custodians. Browse Canadian hous
 
 <!-- coolcode:guide -->
 Start with Familiar places. Look up the Montréal corporation on the CN Tower parcel, the buildings on Parliament Hill or the office above 83° north on Ward Hunt Island. Search across Canada or choose a province or territory. Try Banff Upper Hot Springs to find a building inside a much larger parcel. Open Brandon in the comparison to see which directory parcel shares a number with a housing proposal and a sale listing.
+Use quotation marks around a name to require a complete phrase. If the federal directory lacks that phrase, search housing and sale listings in Surplus Crown.
 <!-- /coolcode:guide -->
+
+The regular search accepts partial words in any field and order. For example, “Shannon” and “Park” can occur in “Parking Lot and Shannon Hill”. The full phrase option requires whole words together in a single field and ignores accents and case. Surplus Crown opens only when clicked. Its link carries the words and selected region as a broad search, without assuming a shared property number.
 
 ## [Familiar places](https://coolcode.ca/federal-property-atlas/familiar/)
 
