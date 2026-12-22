@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-12-16",
-  "count": 18569,
-  "mapped": 17183,
+  "retrieved": "2026-12-22",
+  "count": 18575,
+  "mapped": 17187,
   "sources": [
     {
       "name": "Directory of Federal Real Property",
@@ -19,7 +19,7 @@
       "download": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip"
     }
   ],
-  "properties": 17718,
+  "properties": 17723,
   "siteRegions": {
     "00002336": "AB",
     "00002338": "YT",
